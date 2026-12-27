@@ -122,7 +122,8 @@
   display: flex;
   justify-content: center;
   background: var(--aic-ground);
-  box-shadow: 0 0 0 100vmax var(--aic-ground);
+  --aic-hidden: max(0px, 100dvh - var(--aic-viewport-top, 0px) - var(--aic-viewport-height, 100dvh));
+  border-image: linear-gradient(var(--aic-ground), var(--aic-ground)) 0 0 1 / 0 0 var(--aic-hidden) / 0 0 var(--aic-hidden);
   animation: aic-fade-up 260ms var(--aic-m-ease);
 }
 
@@ -237,7 +238,8 @@
     height: var(--aic-viewport-height, 100%);
     border: 0;
     border-radius: 0;
-    box-shadow: 0 0 0 100vmax var(--aic-surface);
+    --aic-hidden: max(0px, 100dvh - var(--aic-viewport-top, 0px) - var(--aic-viewport-height, 100dvh));
+    border-image: linear-gradient(var(--aic-surface), var(--aic-surface)) 0 0 1 / 0 0 var(--aic-hidden) / 0 0 var(--aic-hidden);
   }
 
   .aic-popup:not([hidden]) ~ .aic-fab {
